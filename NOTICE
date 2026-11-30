@@ -1,0 +1,11 @@
+cube.ts is make.fun's cubie model for this bounty (the kit's
+program/generator/subject/cube.mjs), itself ported from cubejs 1.3.2's
+src/cube.coffee (MIT):
+
+  Copyright (c) 2013-2017 Petri Lehtinen <petri@digip.org>
+  Copyright (c) 2018 Ludovic Fernandez
+
+The coordinate sets, move tables and pruning tables in engine.ts follow the
+same public two-phase algorithm and the same coordinate definitions as cubejs
+1.3.2's src/solve.coffee (MIT). The search driver and the phase-2 tail index
+are this entry's own.
