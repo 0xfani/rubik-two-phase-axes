@@ -11,9 +11,9 @@ const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 /** nodes one instance may spend */
-const PER_INSTANCE = 160_000_000;
-/** nodes the whole set may spend (the wall is 60 s for the set; this is about 24 s of work here) */
-const SET_BUDGET = 800_000_000;
+const PER_INSTANCE = 140_000_000;
+/** nodes the whole set may spend (the wall is 60 s for the set; this is about 21 s of work here) */
+const SET_BUDGET = 700_000_000;
 
 initTables();
 buildIndex(8);
