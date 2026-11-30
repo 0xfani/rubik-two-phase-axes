@@ -11,9 +11,9 @@ const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 /** nodes one instance may spend */
-const PER_INSTANCE = 140_000_000;
-/** nodes the whole set may spend (the wall is 60 s for the set; this is about 21 s of work here) */
-const SET_BUDGET = 700_000_000;
+const PER_INSTANCE = 150_000_000;
+/** nodes the whole set may spend (the wall is 60 s for the set) */
+const SET_BUDGET = 900_000_000;
 
 initTables();
 buildIndex(8);
@@ -32,8 +32,8 @@ for (let k = 0; k < ids.length; k++) {
       nodes: share,
       budget,
       axes: 3,
-      maxD1: 12,
-      maxD1Axes: [12, 12, 11],
+      maxD1: 13,
+      maxD1Axes: [13, 13, 12],
       maxTail: 9,
       tail: 8,
       shuffle: true,

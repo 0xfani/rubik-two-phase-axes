@@ -155,7 +155,6 @@ function pruningTable(size, moves, next) {
 
 export function initTables(opts = {}) {
   if (T.ready) return T;
-  const t0 = Date.now();
   T.twist = moveTable(true, 'twist', N_TWIST);
   T.flip = moveTable(false, 'flip', N_FLIP);
   T.FRtoBR = moveTable(false, 'FRtoBR', N_FRtoBR);
@@ -214,7 +213,6 @@ export function initTables(opts = {}) {
     T.twistFlip = tf;
   }
   T.ready = true;
-  T.buildMs = Date.now() - t0;
   return T;
 }
 { T as tables, NEXT1_STRICT, NEXT1_FULL, NEXT2, MOVES2, IN_MOVES2, PARITY_MOVE,
