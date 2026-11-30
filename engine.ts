@@ -8,7 +8,6 @@ import { BASIC, Cube } from './cube.ts';
 // Solver engine v2: branch-and-bound over phase-1 depth with counters and an optional
 // twist x flip pruning table (max of three admissible bounds for distance-to-G1).
 
-
 const Cnk = (n, k) => {
   if (n < k) return 0;
   if (k > n / 2) k = n - k;
@@ -197,13 +196,29 @@ export function initTables(opts = {}) {
     const parity = i % 2, slice = ((i / 2) | 0) % N_SLICE2, c = ((i / 2 / N_SLICE2) | 0);
     return (T.URtoDF[c * 18 + m] * N_SLICE2 + T.FRtoBR[slice * 18 + m]) * 2 + PARITY_MOVE[parity][m];
   });
+  {
+    const SIZE = N_TWIST * N_FLIP;
+    const tf = new Uint8Array(SIZE).fill(255);
+    const q = new Int32Array(SIZE);
+    let head = 0, tail = 0;
+    tf[0] = 0; q[tail++] = 0;
+    while (head < tail) {
+      const i = q[head++];
+      const tw = (i / N_FLIP) | 0, fl = i % N_FLIP;
+      const nd = tf[i] + 1;
+      for (let m = 0; m < 18; m++) {
+        const j = T.twist[tw * 18 + m] * N_FLIP + T.flip[fl * 18 + m];
+        if (tf[j] === 255) { tf[j] = nd; q[tail++] = j; }
+      }
+    }
+    T.twistFlip = tf;
+  }
   T.ready = true;
   T.buildMs = Date.now() - t0;
   return T;
 }
 { T as tables, NEXT1_STRICT, NEXT1_FULL, NEXT2, MOVES2, IN_MOVES2, PARITY_MOVE,
   N_TWIST, N_FLIP, N_SLICE1, N_SLICE2, N_URFtoDLF, N_URtoDF, N_URtoUL, N_UBtoDF, N_FRtoBR, COORD };
-
 
 
 const T2 = T;
@@ -364,7 +379,9 @@ export function buildDeep() {
 
 const d1sOf = (flip, twist, slice) => {
   const a = T2.sliceFlip[N_SLICE1 * flip + slice], b = T2.sliceTwist[N_SLICE1 * twist + slice];
-  return a > b ? a : b;
+  let m = a > b ? a : b;
+  if (T2.twistFlip) { const c = T2.twistFlip[twist * N_FLIP + flip]; if (c > m) m = c; }
+  return m;
 };
 const d2sOf = (u, f, d, p) => {
   const a = T2.sliceURtoDFParity[(N_SLICE2 * d + f) * 2 + p];
@@ -636,4 +653,3 @@ function unrotateMoves(moves, a) {
   for (const m of moves) out.push(FACES.indexOf(p[FACES[(m / 3) | 0]]) * 3 + (m % 3));
   return out;
 }
-

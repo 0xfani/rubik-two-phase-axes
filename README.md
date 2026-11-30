@@ -34,13 +34,13 @@ solves the cube, as short as this program can find in half-turn metric within it
 | i004 | 16 | 20 | 592.0 |
 | i005 | 18 | 17 | 908.7 |
 | i006 | 16 | 19 | 634.3 |
-| i007 | 16 | 20 | 592.0 |
+| i007 | 16 | 19 | 634.3 |
 | i008 | 17 | 19 | 698.6 |
-| i009 | 18 | 20 | 712.0 |
+| i009 | 18 | 19 | 767.3 |
 | i010 | 17 | 17 | 822.8 |
 
-Score **740,829** of 1,000,000 (the house two-phase baseline scores 564,967 on the same set),
-every instance answered, 21 s for the set.
+Score **750,595** of 1,000,000 (make.fun's own two-phase baseline scores 564,967 on the same set),
+every instance answered, 16 s for the set on one core, 175 MB of memory.
 
 ## Run it locally
 

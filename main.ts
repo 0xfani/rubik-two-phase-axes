@@ -11,22 +11,25 @@ const I = process.env.MAKEFUN_INPUT_DIR ?? '/input';
 const O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 /** nodes one instance may spend */
-const PER_INSTANCE = 130_000_000;
-/** nodes the whole set may spend (the wall is 60 s for the set; this is about 20 s of work) */
-const SET_BUDGET = 750_000_000;
+const PER_INSTANCE = 160_000_000;
+/** nodes the whole set may spend (the wall is 60 s for the set; this is about 24 s of work here) */
+const SET_BUDGET = 800_000_000;
 
 initTables();
 buildIndex(8);
 
 const ids = readdirSync(I).sort();
 const budget = { used: 0, left: SET_BUDGET };
-for (const id of ids) {
+for (let k = 0; k < ids.length; k++) {
+  const id = ids[k];
+  // the set's wall is shared fairly: no instance may starve the ones after it
+  const share = Math.min(PER_INSTANCE, Math.floor(budget.left / (ids.length - k)));
   const text = readFileSync(join(I, id, 'cube.txt'), 'utf8').trim();
   const cube = Cube.fromFacelets(text);
   let moves = null;
   if (cube !== null) {
     const r = solve(cube, {
-      nodes: PER_INSTANCE,
+      nodes: share,
       budget,
       axes: 3,
       maxD1: 12,
