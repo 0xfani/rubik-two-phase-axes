@@ -33,7 +33,7 @@ for (let k = 0; k < ids.length; k++) {
       budget,
       axes: 3,
       maxD1: 13,
-      maxD1Axes: [13, 13, 12],
+      maxD1Axes: [13, 13, 13],
       maxTail: 9,
       tail: 8,
       shuffle: true,
